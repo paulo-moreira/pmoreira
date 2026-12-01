@@ -1,0 +1,34 @@
+AGENDA REFORÇO — VERSÃO PWA OFFLINE
+
+O que esta versão faz:
+- Instalação como aplicativo na tela inicial do Android (PWA).
+- Interface adaptada para celular.
+- Cadastro, edição e arquivamento de alunos.
+- Agendamento individual, com lista de horários livres.
+- Bloqueio de conflitos de horários.
+- Concluir ou cancelar aula; cancelamento libera o horário.
+- Dados locais usando IndexedDB.
+- Exportar e importar backup JSON.
+- Cache offline do aplicativo.
+- ÁREA ADMINISTRATIVA (aba Admin, protegida por PIN): financeiro por aluno (valor por aula, devido x pago), registro de pagamentos, relatório mensal com exportação CSV, histórico de aulas, reativação de alunos arquivados e troca de PIN.
+- MÓDULO DE FATURAMENTO (Admin > Módulo de faturamento): gera uma fatura mensal por aluno, com vencimento, desconto, recebimentos parciais (Pix, dinheiro, cartão), situação (aberta, parcial, vencida, paga), gráfico anual, recibo imprimível/PDF e cobrança por WhatsApp.
+- PLANO DE AULAS (Início > Plano de aulas): tabela com alunos, horários, disciplina e assunto a ser ministrado, com filtro por período e aluno, edição rápida e impressão/PDF. O assunto é preenchido ao agendar a aula.
+- FLUXO DE CAIXA (Admin > Fluxo de caixa): entradas (recebimentos de aulas entram automaticamente) e saídas lançadas por você, com saldo do mês e saldo acumulado.
+- O valor por aula é definido na ficha do aluno e gravado na aula quando ela é concluída.
+
+IMPORTANTE SOBRE INSTALAÇÃO:
+1. Publique esta pasta em um endereço HTTPS (ou rode em localhost para testes).
+2. Abra o endereço no Chrome do Android enquanto estiver online.
+3. No menu do Chrome, escolha "Instalar app" ou "Adicionar à tela inicial".
+4. Abra o ícone instalado. Depois do primeiro carregamento completo, a interface funciona offline.
+5. Cadastros ficam somente naquele aparelho/navegador. Faça backups regulares em Configurações > Exportar cópia de segurança.
+
+LIMITAÇÕES:
+- A primeira instalação exige acesso ao endereço HTTPS e conexão.
+- Esta versão não sincroniza entre aparelhos nem faz backup automático na nuvem.
+- Não é um APK nativo; é um PWA instalável.
+- Para uso com dados reais de crianças, proteja o aparelho com bloqueio de tela, faça backups seguros e colete somente dados necessários. Adequar a solução à LGPD antes de uso público.
+
+Para testar localmente com Python:
+  python -m http.server 8000
+Depois abra http://localhost:8000 no navegador do computador.

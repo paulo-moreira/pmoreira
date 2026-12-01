@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17324d"><meta name="description" content="Agenda offline para aulas de reforço escolar">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<title>Agenda Reforço</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="brand"><span class="logo">📚</span><div><strong>Agenda Reforço</strong><small>Seu espaço de organização</small></div></div><span id="connection" class="connection">● Offline pronto</span></header>
+<main>
+<section id="dashboard" class="page active">
+  <div class="welcome"><div><p class="eyebrow">PAINEL DO PROFESSOR</p><h1>Olá! 👋</h1><p class="muted">Organize suas aulas de reforço.</p></div><button class="primary" data-go="newlesson">＋ Agendar aula</button></div>
+  <div class="stats"><article><span>Alunos ativos</span><b id="studentCount">0</b></article><article><span>Aulas no dia</span><b id="lessonCount">0</b></article><article><span>Horários livres</span><b id="freeCount">8</b></article></div>
+  <button class="secondary" data-go="plan" style="width:100%">📋 Plano de aulas (alunos, horários e assuntos)</button>
+  <section class="panel"><div class="panel-head"><h2>Agenda do dia</h2><input id="dashDate" type="date" aria-label="Data da agenda"></div><div id="todayLessons" class="lesson-list"></div></section>
+  <section class="panel"><div class="panel-head"><h2>Disponibilidade</h2><span class="legend"><i class="green"></i> Livre <i class="red"></i> Ocupado</span></div><div id="availability" class="slots"></div><p class="hint">Grade padrão: segunda a sábado, 08h–12h e 14h–18h. Você pode alterar em Configurações.</p></section>
+</section>
+
+<section id="students" class="page">
+  <div class="page-title"><div><p class="eyebrow">CADASTRO</p><h1>Alunos</h1></div><button class="primary" id="addStudent">＋ Novo aluno</button></div>
+  <input id="studentSearch" class="search" placeholder="Buscar aluno pelo nome...">
+  <div id="studentList" class="student-list"></div>
+</section>
+
+<section id="newstudent" class="page">
+  <div class="page-title"><div><p class="eyebrow">FICHA DO ALUNO</p><h1 id="studentFormTitle">Novo aluno</h1></div></div>
+  <form id="studentForm" class="panel form">
+    <input type="hidden" id="studentId">
+    <label>Nome completo *<input id="studentName" required maxlength="140" autocomplete="name"></label>
+    <label>Responsável<input id="guardian" maxlength="140"></label>
+    <label>Telefone / WhatsApp<input id="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+    <label>Escola e série<input id="grade" maxlength="120"></label>
+    <label>Matérias de reforço<input id="subjects" maxlength="200" placeholder="Ex.: Matemática, Português"></label>
+    <label>Valor por aula (R$)<input id="rate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Ex.: 50,00"></label>
+    <label>Observações<textarea id="notes" rows="3" placeholder="Informações úteis sobre as aulas"></textarea></label>
+    <div class="form-actions"><button type="button" class="secondary" data-go="students">Voltar</button><button class="primary" type="submit">Salvar aluno</button></div>
+  </form>
+</section>
+
+<section id="newlesson" class="page">
+  <div class="page-title"><div><p class="eyebrow">AGENDAMENTO</p><h1>Nova aula</h1></div></div>
+  <form id="lessonForm" class="panel form">
+    <label>Aluno *<select id="lessonStudent" required><option value="">Selecione um aluno</option></select></label>
+    <label>Disciplina<input id="lessonSubject" required maxlength="100" placeholder="Ex.: Matemática"></label>
+    <label>Assunto a ser ministrado<input id="lessonTopic" maxlength="200" placeholder="Ex.: Frações equivalentes"></label>
+    <label>Data<input id="lessonDate" type="date" required></label>
+    <label>Horário disponível<select id="lessonTime" required><option value="">Escolha a data primeiro</option></select></label>
+    <label>Duração<select id="duration"><option value="30">30 minutos</option><option value="45">45 minutos</option><option value="60" selected>1 hora</option><option value="90">1h30</option><option value="120">2 horas</option></select></label>
+    <label>Observações<textarea id="lessonNotes" rows="2"></textarea></label>
+    <p id="lessonFeedback" class="hint" aria-live="polite">Os horários ocupados não aparecerão na lista.</p>
+    <div class="form-actions"><button type="button" class="secondary" data-go="dashboard">Voltar</button><button class="primary" type="submit">Confirmar agendamento</button></div>
+  </form>
+</section>
+
+<section id="settings" class="page">
+  <div class="page-title"><div><p class="eyebrow">PREFERÊNCIAS</p><h1>Configurações</h1></div></div>
+  <div class="panel form">
+    <h2>Horário de atendimento</h2>
+    <p class="hint">Defina os períodos em que você aceita agendamentos. A grade será aplicada de segunda a sábado.</p>
+    <label>Início da manhã<input id="morningStart" type="time" value="08:00"></label>
+    <label>Fim da manhã<input id="morningEnd" type="time" value="12:00"></label>
+    <label>Início da tarde<input id="afternoonStart" type="time" value="14:00"></label>
+    <label>Fim da tarde<input id="afternoonEnd" type="time" value="18:00"></label>
+    <label>Intervalo padrão da agenda<select id="slotStep"><option value="30">30 minutos</option><option value="60" selected>1 hora</option></select></label>
+    <button class="primary" id="saveSettings">Salvar horários</button>
+    <hr><h2>Dados deste celular</h2><p class="hint">Os cadastros ficam armazenados somente neste dispositivo e navegador. Limpar os dados do navegador pode apagar seus registros.</p>
+    <button class="secondary" id="exportData">Exportar cópia de segurança (JSON)</button>
+    <label class="file-label">Restaurar cópia de segurança<input id="importData" type="file" accept="application/json"></label>
+  </div>
+</section>
+</main>
+<nav class="bottom-nav">
+<button class="nav-item selected" data-go="dashboard"><span>⌂</span>Início</button>
+<button class="nav-item" data-go="students"><span>♙</span>Alunos</button>
+<button class="nav-item" data-go="newlesson"><span>＋</span>Agendar</button>
+<button class="nav-item" data-go="admin"><span>▤</span>Admin</button>
+<button class="nav-item" data-go="settings"><span>⚙</span>Ajustes</button>
+</nav>
+<section id="admin" class="page">
+  <div class="page-title"><div><p class="eyebrow">ÁREA RESTRITA</p><h1>Administração</h1></div><button class="secondary" id="adminLock" hidden>🔒 Bloquear</button></div>
+  <form id="pinGate" class="panel form"><p id="pinMsg" class="hint"></p><label>PIN<input id="pinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><button class="primary" id="pinBtn">Entrar</button></form>
+  <div id="adminBody" hidden>
+    <button class="primary" data-go="billing" style="width:100%">💳 Módulo de faturamento</button>
+    <button class="primary" data-go="cash" style="width:100%;margin-top:8px">💰 Fluxo de caixa</button>
+    <input id="adminMonth" type="month" class="search" aria-label="Mês do relatório">
+    <div class="stats"><article><span>Aulas realizadas</span><b id="admDone">0</b></article><article><span>Recebido</span><b id="admPaid">R$ 0</b></article><article><span>A receber</span><b id="admDue">R$ 0</b></article></div>
+    <section class="panel"><div class="panel-head"><h2>Financeiro por aluno</h2><button class="secondary" id="admCsv">⬇ CSV</button></div><div id="admStudents" class="student-list"></div><p class="hint" id="admCancel"></p></section>
+    <section class="panel"><h2>Pagamentos do mês</h2><div id="admPays" class="student-list"></div></section>
+    <section class="panel"><h2>Histórico de aulas do mês</h2><div id="admLessons" class="student-list"></div></section>
+    <section class="panel"><h2>Alunos arquivados</h2><div id="admArchived" class="student-list"></div></section>
+    <section class="panel"><h2>Segurança</h2><button class="secondary" id="admPin">Alterar PIN</button><p class="hint">O PIN protege apenas a área administrativa deste aparelho. Se esquecer, limpar os dados do navegador redefine o PIN, mas apaga os cadastros: mantenha backups em Ajustes.</p></section>
+  </div>
+</section>
+<section id="billing" class="page">
+  <div class="page-title"><div><p class="eyebrow">ÁREA RESTRITA</p><h1>Faturamento</h1></div><button class="secondary" data-go="admin">← Admin</button></div>
+  <div class="panel form">
+    <label>Mês de referência<input id="bilMonth" type="month"></label>
+    <label>Dia de vencimento (mês seguinte)<input id="bilDay" type="number" min="1" max="28" inputmode="numeric"></label>
+    <label>Nome no recibo<input id="bilName" maxlength="80" placeholder="Nome da professora"></label>
+    <button class="primary" id="bilGen">Gerar / atualizar faturas do mês</button>
+    <p class="hint">Cria uma fatura por aluno com as aulas concluídas no mês. Rodar de novo atualiza valores sem apagar descontos nem pagamentos.</p>
+  </div>
+  <div class="stats"><article><span>Faturado</span><b id="bilTotal">R$ 0</b></article><article><span>Recebido</span><b id="bilPaid">R$ 0</b></article><article><span>Em aberto</span><b id="bilOpen">R$ 0</b></article></div>
+  <section class="panel"><div class="panel-head"><h2>Faturamento do ano</h2><span class="legend"><i style="background:#cbd8e5"></i> Faturado <i class="green"></i> Recebido</span></div><div id="bilBars" class="bars"></div><p class="hint" id="bilOver"></p></section>
+  <section class="panel"><div class="panel-head"><h2>Faturas</h2><select id="bilFilter" style="width:auto;padding:8px;border-radius:9px;border:1px solid #ccd7e2"><option value="">Todas</option><option value="aberta">Abertas</option><option value="parcial">Parciais</option><option value="vencida">Vencidas</option><option value="paga">Pagas</option></select></div><div id="bilList" class="student-list"></div></section>
+</section>
+<section id="plan" class="page">
+  <div class="page-title"><div><p class="eyebrow">PLANEJAMENTO</p><h1>Plano de aulas</h1></div><button class="secondary no-print" data-go="dashboard">← Início</button></div>
+  <div class="panel form no-print"><label>De<input id="planFrom" type="date"></label><label>Até<input id="planTo" type="date"></label><label>Aluno<select id="planStudent"><option value="">Todos os alunos</option></select></label></div>
+  <section class="panel"><div class="panel-head"><h2>Alunos, horários e conteúdo</h2><button class="secondary no-print" onclick="print()">🖨 Imprimir</button></div>
+    <div class="table-wrap"><table class="plan"><thead><tr><th>Horário</th><th>Aluno</th><th>Disciplina</th><th>Assunto</th><th class="no-print"></th></tr></thead><tbody id="planBody"></tbody></table></div>
+    <p class="hint" id="planCount"></p></section>
+</section>
+<section id="cash" class="page">
+  <div class="page-title"><div><p class="eyebrow">ÁREA RESTRITA</p><h1>Fluxo de caixa</h1></div><button class="secondary" data-go="admin">← Admin</button></div>
+  <input id="cashMonth" type="month" class="search" aria-label="Mês">
+  <div class="stats"><article><span>Entradas</span><b id="cashIn">R$ 0</b></article><article><span>Saídas</span><b id="cashOut">R$ 0</b></article><article><span>Saldo do mês</span><b id="cashBal">R$ 0</b></article></div>
+  <p class="hint" id="cashAcc"></p>
+  <form id="cashForm" class="panel form"><h2>Novo lançamento</h2>
+    <label>Tipo<select id="cashType"><option value="out">Saída (despesa)</option><option value="in">Entrada (outra receita)</option></select></label>
+    <label>Descrição *<input id="cashDesc" required maxlength="100" placeholder="Ex.: Material, internet, transporte"></label>
+    <label>Valor (R$) *<input id="cashAmount" type="number" inputmode="decimal" min="0.01" step="0.01" required></label>
+    <label>Data<input id="cashDate" type="date" required></label>
+    <button class="primary" type="submit">Lançar</button>
+    <p class="hint">Os recebimentos de aulas registrados em Faturamento entram aqui automaticamente como entradas, na data em que foram recebidos.</p>
+  </form>
+  <section class="panel"><h2>Movimentações do mês</h2><div id="cashList" class="student-list"></div></section>
+</section>
+<div id="toast" role="status" class="toast"></div>
+<script src="app.js"></script>
+<script src="admin.js"></script>
+<script src="billing.js"></script>
+<script src="plan.js"></script>
+<script src="cash.js"></script>
+</body></html>

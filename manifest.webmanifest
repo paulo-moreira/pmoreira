@@ -1,0 +1,19 @@
+{
+  "name": "Agenda Reforço",
+  "short_name": "Agenda Reforço",
+  "description": "Agenda offline para aulas de reforço escolar",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#17324d",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
